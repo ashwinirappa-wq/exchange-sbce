@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-background: #09090a;
+  --color-foreground: #ffffff;
+  --color-card: #17171a;
+  --color-card-foreground: #ffffff;
+  --color-popover: rgba(20, 20, 22, 0.95);
+  --color-popover-foreground: #ffffff;
+  --color-primary: #92d1ff;
+  --color-primary-foreground: #09090a;
+  --color-secondary: #2d2e34;
+  --color-secondary-foreground: #9597a8;
+  --color-muted: #1c1d21;
+  --color-muted-foreground: #7b7d8e;
+  --color-accent: #0b1b26;
+  --color-accent-foreground: #92d1ff;
+  --color-destructive: #fc3055;
+  --color-destructive-foreground: #ffffff;
+  --color-success: #09b870;
+  --color-success-foreground: #ffffff;
+  --color-warning: #f7b721;
+  --color-warning-foreground: #09090a;
+  --color-border: #28292e;
+  --color-input: #5d606f;
+  --color-ring: #92d1ff;
+  --color-brand: #92d1ff;
+  --color-widget: #17171a;
+  --color-menu: #131316;
+  --radius: 0.625rem;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  body {
+    @apply font-sans bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: rgba(146, 209, 255, 0.2);
+    color: #92d1ff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #28292e;
+    border-radius: 4px;
+  }
+}
