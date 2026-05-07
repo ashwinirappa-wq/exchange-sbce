@@ -16,8 +16,8 @@ import { BannerCanvas } from "@/components/banner-canvas";
 import { MotionPreview } from "@/components/motion-preview";
 import { VideoStoryboard } from "@/components/video-storyboard";
 import { CalendarView } from "@/components/calendar-view";
-import { contentDatabase, imagePrompts, threadIdeas } from "@/data/content";
 import { generateSocialContent } from "@/lib/api";
+import { generatePosts, generateThreads, generateStoryboard } from "@/lib/content-generator";
 
 export default function SocialEngine() {
   const [category, setCategory] = useState("RWA");
@@ -49,25 +49,14 @@ export default function SocialEngine() {
       // Fall through to demo mode
     }
 
-    // Demo mode
+    // Demo mode — dynamically generates unique content every time
     setTimeout(() => {
-      const categoryContent = contentDatabase[category] || {};
-      const toneContent = categoryContent[tone] || categoryContent["Educational"] || [];
-      // Enhance demo content with format recommendations
-      const enhanced = toneContent.map((item) => ({
-        ...item,
-        category,
-        recommendedFormat: getRecommendedFormat(item.platform, tone),
-        formatRationale: getFormatRationale(item.platform, tone),
-        bannerHeadline: item.hook || "Trade Smarter",
-        bannerStats: getStatsForCategory(category),
-      }));
-      setResults(enhanced);
-      setThreads(threadIdeas[category] || []);
-      setStoryboard(getDemoStoryboard(category));
+      setResults(generatePosts(category, tone, audience, trigger));
+      setThreads(generateThreads(category));
+      setStoryboard(generateStoryboard(category, tone));
       setIsGenerating(false);
       setGenerated(true);
-    }, 1800);
+    }, 1500);
   };
 
   return (
@@ -255,80 +244,4 @@ function SelectField({ label, value, onValueChange, options }) {
 
 function EmptyTab({ message }) {
   return <div className="py-10 text-center text-[13px] text-muted-foreground">{message}</div>;
-}
-
-// --- Demo helpers ---
-function getRecommendedFormat(platform, tone) {
-  if (platform === "Instagram") return "carousel";
-  if (platform === "Telegram") return "image-post";
-  if (tone === "Urgent") return "story";
-  if (tone === "Market commentary") return "infographic";
-  if (tone === "Educational") return "thread";
-  return "image-post";
-}
-
-function getFormatRationale(platform, tone) {
-  if (platform === "Instagram") return "Carousels get 3x more engagement than single images on Instagram";
-  if (tone === "Urgent") return "Stories create urgency with 24-hour expiry and immediate visibility";
-  if (tone === "Educational") return "Threads allow long-form storytelling with higher engagement than single tweets";
-  return "Image posts drive highest click-through on this platform for this content type";
-}
-
-function getStatsForCategory(category) {
-  const stats = {
-    RWA: ["$4.2B TVL", "340% Growth", "24/7 Access"],
-    Commodity: ["Gold ATH", "20x Leverage", "No Expiry"],
-    TradFi: ["S&P 500 Perps", "50x Leverage", "No PDT"],
-    Crypto: ["350+ Pairs", "Sub-ms Engine", "24/7"],
-  };
-  return stats[category] || stats.Crypto;
-}
-
-function getDemoStoryboard(category) {
-  return {
-    title: `${category} — 24/7 Trading on Crypto.com Exchange`,
-    duration: "30s",
-    scenes: [
-      {
-        scene: 1,
-        duration: "5s",
-        visual: "Dark background with glowing brand blue particles assembling into Crypto.com logo",
-        text: "The Future of Trading",
-        voiceover: "What if every market was always open?",
-        transition: "fade",
-      },
-      {
-        scene: 2,
-        duration: "8s",
-        visual: `Split screen showing ${category} assets transforming into digital tokens flowing across global map`,
-        text: `${category} — Now 24/7`,
-        voiceover: `Trade ${category.toLowerCase()} products around the clock. No market hours. No gatekeepers.`,
-        transition: "slide",
-      },
-      {
-        scene: 3,
-        duration: "7s",
-        visual: "Trading interface mockup with live charts, showing instant execution",
-        text: "Institutional Grade. Retail Access.",
-        voiceover: "Deep liquidity. Sub-millisecond execution. One platform for every asset class.",
-        transition: "cut",
-      },
-      {
-        scene: 4,
-        duration: "5s",
-        visual: "Stats counters animating: trading pairs, TVL, uptime",
-        text: "350+ Pairs • $10B+ Volume • 99.99% Uptime",
-        voiceover: "Join millions of traders on the exchange built for the multi-asset era.",
-        transition: "fade",
-      },
-      {
-        scene: 5,
-        duration: "5s",
-        visual: "Crypto.com Exchange logo with brand gradient, CTA button animates in",
-        text: "Start Trading →",
-        voiceover: "Crypto.com Exchange. Trade everything. Anytime.",
-        transition: "fade",
-      },
-    ],
-  };
 }
